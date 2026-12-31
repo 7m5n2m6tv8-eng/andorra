@@ -1,6 +1,6 @@
 // Permite abrir el plan sin datos (Andorra está fuera del roaming de la UE).
 // Con conexión siempre se pide la versión más reciente; la copia guardada es solo el respaldo.
-const CACHE = 'andorra-1';
+const CACHE = 'andorra-2';
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -22,7 +22,5 @@ self.addEventListener('fetch', e => {
     const limite = new Promise((_, no) => setTimeout(no, 6000));
     e.respondWith(Promise.race([red, limite]).catch(async () =>
       (await caches.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' && await caches.match('./')) || red));
-  } else if (/^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
-    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => guardar(req, res))));
   }
 });
